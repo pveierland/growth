@@ -124,26 +124,28 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 
 <style>
 .stage{background:var(--cob);color:#fff;padding-top:clamp(18px,2.4vw,30px);padding-bottom:26px}.stage a{color:#fff}
-.stage h1{font-size:clamp(27px,4.3vw,48px);min-height:2.16em;max-width:21em}
+.stage h1{font-size:clamp(23px,3.8vw,46px);min-height:2.16em;max-width:26em}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
-.tabs button{border:0;border-radius:10px;background:var(--deep);color:#fff;min-height:46px;padding:6px 8px;font-weight:600;line-height:1.2}
+.tabs button{border:0;border-radius:10px;background:var(--deep);color:#fff;min-height:46px;padding:6px 8px;font-weight:600;line-height:1.2;transition:background-color .15s,color .15s}
 .tabs button[aria-selected=true]{background:#fff;color:#14248f}
-.rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
-.rate label{font-weight:600}.rate input[type=range]{flex:1 1 220px}
-.nf{display:inline-flex;align-items:center;gap:4px;font-weight:600}
-.nf input{width:6.2em;min-height:44px;border:2px solid currentColor;border-radius:10px;background:transparent;padding:4px 8px;font-weight:700;font-size:17px}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.rate label{font-weight:600}.rate input[type=range]{flex:1 1 180px}
+.nf{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.nf input{width:6.2em;height:44px;border:2px solid currentColor;border-radius:10px;background:transparent;padding:4px 10px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
 input[type=range]{accent-color:var(--coral);height:44px;margin:0;width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button,.play button{min-height:44px;min-width:44px;border:0;border-radius:22px;padding:4px 14px;background:var(--deep);color:#fff;font-weight:600}
+.chips button,.play button{min-height:44px;min-width:44px;border:0;border-radius:22px;padding:4px 14px;background:var(--deep);color:#fff;font-weight:600;transition:background-color .15s,color .15s,opacity .15s}
 .chips button[aria-pressed=true]{background:#fff;color:#14248f}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;margin-top:6px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:24px;margin-top:14px}
 .pair figure{margin:0}.pair svg{display:block;width:100%;height:auto;overflow:visible}
 #chart{touch-action:pan-y;cursor:ew-resize}
 .stage svg text{font-family:"Growth Sans",system-ui,sans-serif;fill:#fff}
-.play{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-top:8px}
+.play{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;margin-top:12px}
 .play #go{background:var(--coral);color:#12163a;min-width:92px}
 .play .low{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
-@media(max-width:620px){.pair{grid-template-columns:minmax(0,1fr)}.pair figure:first-child{max-width:400px;margin:auto;width:100%}.play{grid-template-columns:auto auto;justify-content:space-between}.play #time{grid-column:1/-1;grid-row:1}.tabs{grid-template-columns:1fr 1fr}}
+@media(hover:hover){.tabs button:not([aria-selected=true]):hover,.chips button:not([aria-pressed=true]):hover,.play button:not(#go):hover{background:#0f1d75}.play #go:hover{opacity:.9}}
+@media(max-width:1060px){.rate .chips{flex-basis:100%}}
+@media(max-width:620px){.stage h1{min-height:3.24em}.rate label{flex-basis:100%}.pair{grid-template-columns:minmax(0,1fr);gap:14px}.pair figure:first-child{max-width:400px;margin:auto;width:100%}.play{grid-template-columns:auto auto;justify-content:space-between}.play #time{grid-column:1/-1;grid-row:1}.play .low{gap:8px 10px}.chips button{padding:4px 10px;font-size:14px;min-width:40px}.tabs{grid-template-columns:1fr 1fr}}
 </style>
 <section class="band stage"><div class="in">
 <h1 id="head" aria-live="off">How long can anything keep growing?</h1>
@@ -151,14 +153,18 @@ input[type=range]{accent-color:var(--coral);height:44px;margin:0;width:100%}
 <div class="rate"><label for="rate" id="rlab">Growth per year</label><input type="range" id="rate" min="0" max="1000" step="1"><span class="nf"><input type="number" id="rnum" min="0" max="100000" step="any" inputmode="decimal" aria-label="Growth rate, percent per year">%</span><div class="chips" id="chips"></div></div>
 <div class="pair"><figure><svg id="scene" viewBox="0 0 400 400" role="img" aria-label="Demand drawn as a growing disc, against rings for the Earth, the Sun and the galaxy"></svg></figure>
 <figure><svg id="chart" role="img" aria-label="Total energy used and energy available over time"></svg></figure></div>
-<div class="play"><button id="go">Play</button><input type="range" id="time" min="0" max="1040" step="0.5" aria-label="Move through time"><span class="nf"><label for="ynum">Year</label><input type="number" id="ynum" step="any" min="0" inputmode="decimal" style="width:7.4em"></span>
+<div class="play"><button id="go">Play</button><input type="range" id="time" min="0" max="1040" step="0.5" aria-label="Move through time"><span class="nf"><label for="ynum">Year</label><input type="number" id="ynum" step="1" min="0" inputmode="numeric" style="width:7.4em"></span>
 <div class="low"><div class="chips"><button id="tostart">Today</button><button id="toend">The end</button></div><div class="chips" id="speed" role="group" aria-label="Playback speed"></div></div></div>
 </div></section>
 
 <style>
 .reads{background:var(--deep);color:#fff;padding-block:20px}
-.reads dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:16px 22px;margin:0}
-.reads dt{font-size:14px;color:#cdd4ff}.reads dd{margin:0;font-size:22px;font-weight:700;line-height:1.2}.reads small{display:block;font-size:14px;font-weight:400;color:#cdd4ff;margin-top:3px;line-height:1.35}
+.reads dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin:0 auto}
+.reads dl[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reads dt{font-size:14px;color:#cdd4ff;white-space:nowrap}.reads dd{margin:2px 0 0;font-size:clamp(17px,1.7vw,22px);font-weight:700;line-height:1.2}.reads dd .v{display:block;white-space:nowrap}.reads small{display:block;font-size:14px;font-weight:400;color:#cdd4ff;margin-top:4px;line-height:1.35;min-height:2.7em}
+@media(max-width:980px){.reads dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.reads dl[data-n="6"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.reads dl,.reads dl[data-n="6"]{gap:14px 14px}.reads dt{font-size:13px}.reads dd{font-size:clamp(13.5px,3.9vw,16px)}.reads small{font-size:13px;min-height:2.7em}}
 </style>
 <section class="band reads" aria-label="Readings at the selected year"><dl class="in num" id="reads"></dl></section>
 
@@ -166,23 +172,32 @@ input[type=range]{accent-color:var(--coral);height:44px;margin:0;width:100%}
 .math{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}
 .eq{background:var(--tint);border-radius:12px;padding:14px 18px;margin:0 0 12px}.eq p{margin:0 0 4px;font-size:15px;color:var(--soft)}
 .eq div{font-size:clamp(17px,2vw,20px);overflow-x:auto;padding:5px 0}.eq i{font-family:Georgia,serif}
-.nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.nav button,.act{min-height:44px;border:2px solid var(--ink);background:transparent;border-radius:22px;padding:4px 18px;font-weight:600}.nav button.on{background:var(--ink);color:var(--bg)}
+#dbl{width:4.8em}#eff{display:block;margin-top:4px}
+.nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.nav button,.act{min-height:44px;border:2px solid var(--ink);background:transparent;border-radius:22px;padding:4px 18px;font-weight:600;transition:background-color .15s,color .15s,opacity .15s}.nav button.on{background:var(--ink);color:var(--bg)}
 .nav button:disabled{opacity:.35;cursor:default}
-.bars{display:grid;gap:9px;margin-top:8px}.bars .b{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 14px;align-items:center;font-size:15px}
-.trk{display:grid;grid-template-columns:minmax(0,1fr) 12.5em;align-items:center;gap:10px}.bars .trk{grid-template-columns:minmax(0,1fr) 6.5em}.trk span{height:16px;border-radius:0 4px 4px 0;background:var(--link);display:block}.trk.h span{background:var(--hot)}
-.trk em{font-style:normal}.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;margin:12px 0}
-.knobs label{font-size:14px;font-weight:600;display:block;line-height:1.3}.knobs .nf{margin-top:4px}
+@media(hover:hover){.nav button:not(:disabled):not(.on):hover,.act:hover{background:var(--ink);color:var(--bg)}.nav button.on:not(:disabled):hover{opacity:.86}}
+.bars{display:grid;gap:9px;margin-top:8px}.bars .b{display:grid;grid-template-columns:minmax(0,12.8em) minmax(0,1fr);gap:4px 14px;align-items:center;font-size:15px}
+.trk{display:grid;grid-template-columns:minmax(0,1fr) 14em;align-items:center;gap:12px}.bars .trk{grid-template-columns:minmax(0,1fr) 7.2em}
+.trk .bar{height:14px;border-radius:4px;background:color-mix(in srgb,var(--line) 45%,transparent);overflow:hidden;display:block}
+.trk .bar i{display:block;height:100%;border-radius:4px;background:var(--link)}.trk.h .bar i{background:var(--hot)}
+.trk em{font-style:normal}
+.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 18px;margin:16px 0}
+.knobs label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;gap:6px;line-height:1.3}
+.knobs label:first-child{grid-column:span 2}
+.knobs .nf{margin-top:0;width:100%}
+@media(max-width:860px){.knobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.math{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.bars .b{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
 <section class="band"><div class="in"><div class="math"><div id="say"></div><div id="work"></div></div>
 <div class="nav"><button id="prev">Back</button><button id="next" class="on">Next step</button></div></div></section>
 
 <style>
 .rules{background:var(--tint)}.rules .eq,.rules .knobs input,.rules select{background:var(--bg)}
-.rules select{min-height:44px;border:2px solid currentColor;border-radius:10px;padding:4px 8px;font-size:16px;width:100%;margin-top:4px}
-.cheat{display:grid;margin-top:16px}.cheat .r{display:grid;grid-template-columns:minmax(0,19em) minmax(0,1fr);gap:4px 18px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.rules select{height:44px;border:2px solid currentColor;border-radius:10px;padding:4px 10px;font-size:16px;font-weight:700;width:100%}
+.cheat{display:grid;margin-top:16px}.cheat .r{display:grid;grid-template-columns:minmax(0,17.5em) minmax(0,1fr);gap:6px 18px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
 .cheat .r b{display:block}.cheat .r small{color:var(--soft);font-size:14px}
-@media(max-width:620px){.cheat .r{grid-template-columns:minmax(0,1fr)}.trk{grid-template-columns:minmax(0,1fr) 11em}}
+@media(max-width:780px){.cheat .r{grid-template-columns:minmax(0,1fr)}.trk{grid-template-columns:minmax(0,1fr) 11em}}
 </style>
 <section class="band rules"><div class="in"><h2>Change the rules</h2>
 <p>Every number the result rests on can be edited here. The page recalculates everything above and below.</p>
@@ -191,11 +206,16 @@ input[type=range]{accent-color:var(--coral);height:44px;margin:0;width:100%}
 <button class="act" id="reset" style="margin-top:16px">Reset every number</button></div></section>
 
 <style>
-table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-size:14px;color:var(--soft);font-weight:600}th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
-td button{border:0;background:none;color:var(--link);font-weight:700;text-decoration:underline;padding:10px 0;margin:-10px 0;min-width:52px;text-align:left}
-tr.cur td{background:var(--tint)}tr.cur td:first-child{box-shadow:-10px 0 0 var(--tint)}tr.out td{color:var(--soft)}
-@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){table{font-size:14px}td,th{padding-right:8px}}
+table{border-collapse:separate;border-spacing:0;width:calc(100% + 20px);margin-inline:-10px;font-size:15px}th{text-align:left;font-size:14px;color:var(--soft);font-weight:600}th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:10px}th:last-child,td:last-child{padding-right:10px;text-align:right;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(48px,5vw,68px)}
+.two>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+.two table{align-self:start}
+td button{border:0;background:none;color:var(--link);font-weight:700;text-decoration:underline;padding:10px 0;margin:-10px 0;min-width:52px;text-align:left;transition:color .15s}
+@media(hover:hover){td button:hover{color:var(--hot)}}
+span.src{color:var(--soft);font-weight:500}
+tr.cur td{background:var(--tint);border-bottom-color:transparent}tr.cur td:first-child{border-radius:8px 0 0 8px}tr.cur td:last-child{border-radius:0 8px 8px 0}tr:has(+ tr.cur) td{border-bottom-color:transparent}tr.out td{color:var(--soft)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr);gap:40px}.two>div{display:block;grid-row:auto}}@media(max-width:600px){table{font-size:14px}td,th{padding-right:8px}th:last-child,td:last-child{padding-right:10px}}
 </style>
 <section class="band"><div class="in two num">
 <div><h2>What falls, and when</h2><p id="fallp"></p><table><thead><tr><th>Milestone</th><th>Years from now</th></tr></thead><tbody id="fall"></tbody></table></div>
@@ -205,7 +225,7 @@ tr.cur td{background:var(--tint)}tr.cur td:first-child{box-shadow:-10px 0 0 var(
 <style>
 .fair ul,.srcs ol{margin:0;padding:0;list-style:none}.fair ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px 36px;margin-top:14px}
 .srcs{background:var(--tint)}.srcs ol{columns:2 330px;column-gap:44px;margin-top:14px;font-size:15px}
-.srcs li{break-inside:avoid;padding:0 0 14px 34px;position:relative;scroll-margin-top:20px}.srcs li>b:first-child{position:absolute;left:0;color:var(--hot)}.srcs li:target{outline:3px solid var(--coral);outline-offset:4px;border-radius:4px}
+.srcs li{break-inside:avoid;padding:4px 8px 12px 32px;margin-inline:-4px;position:relative;scroll-margin-top:20px;border-radius:8px}.srcs li>b:first-child{position:absolute;left:4px;width:20px;text-align:right;font-variant-numeric:tabular-nums;color:var(--hot)}.srcs li:target{background:var(--bg);box-shadow:inset 0 0 0 2px var(--coral)}
 .srcs a{overflow-wrap:anywhere;font-weight:600}
 </style>
 <section class="band fair" style="padding-top:0"><div class="in"><h2>Where the model is generous, and where it stops</h2>
@@ -271,11 +291,12 @@ const whenRate=(s,W)=>{const g=Math.log1p(s.r/100);const x=ln(W*YR/(s.E0*1e18));
 const sup=n=>`10<sup>${n<0?'−'+-n:n}</sup>`;
 function sci(x,d=1){if(!(x>0))return'0';if(!isFinite(x))return'∞';let e=Math.floor(lg(x)),m=(x/10**e).toFixed(d);if(+m>=10){m=(1).toFixed(d);e++}return`${m} × ${sup(e)}`}
 const WORDS=[[1e15,'quadrillion'],[1e12,'trillion'],[1e9,'billion'],[1e6,'million']];
-function big(x,html=true){if(!isFinite(x))return'forever';if(x>=1e18)return html?sci(x):`10^${Math.round(lg(x))}`;for(const[v,w]of WORDS)if(x>=v*.9995)return`${+(x/v).toPrecision(3)} ${w}`;
-  if(x>=1e4)return(+x.toPrecision(4)).toLocaleString('en-US');if(x>=100)return Math.round(x).toLocaleString('en-US');return String(+x.toPrecision(x<1?2:3))}
+function big(x,html=true){if(!isFinite(x))return'forever';if(!(x>0))return'0';if(x>=1e18||x<1e-3)return html?sci(x):plain(sci(x));for(const[v,w]of WORDS)if(x>=v*.9995)return`${+(x/v).toPrecision(3)} ${w}`;
+  if(x>=1e4)return(+x.toPrecision(4)).toLocaleString('en-US');if(x>=100)return Math.round(x).toLocaleString('en-US');return String(x>=10?+x.toFixed(1):x>=.01?+x.toFixed(2):+x.toFixed(3))}
+const ybig=(x,html=true)=>!isFinite(x)?'forever':x>=10&&x<1e4?Math.round(x).toLocaleString('en-US'):x>=1&&x<10?String(+x.toFixed(1)):x>0&&x<1?(x<.05?'< 0.1':String(+x.toFixed(1))):big(x,html);
 const volg=t=>3*ln(chi(t*1.005)/chi(t*.995))/(.01*t),slow=g=>cross(t=>g-volg(t));
-const yrs=(x,h)=>isFinite(x)?`${big(x,h)} ${Math.abs(x-1)<.005?'year':'years'}`:'never';
-const pct=x=>x===0?'0%':x>=1e4?big(x)+'%':x<1e-4?sci(x)+'%':`${+x.toPrecision(3)}%`;
+const yrs=(x,h)=>isFinite(x)?`${ybig(x,h)} ${Math.abs(x-1)<.05?'year':'years'}`:'never';
+const pct=x=>x===0?'0%':x>=1e4?big(x)+'%':x<1e-3?sci(x)+'%':`${x>=100?Math.round(x):x>=10?+x.toFixed(1):x>=.1?+x.toFixed(2):+x.toFixed(3)}%`;
 const plain=h=>h.replace(/<sup>(.*?)<\/sup>/g,(_,n)=>[...n].map(k=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[k]||'⁻').join(''));
 function asMass(J){const m=J/JS,e=J/(5.9722e24*c*c);return m>=1e10?`${big(m/MWCAP)} Milky Ways`:m>=.01?`the mass-energy of ${big(m)} Suns`:e>=.001?`the mass-energy of ${big(e)} Earths`:`${big(J/6e20)} times what we used in 2025`}
 /* ---------- controls ---------- */
@@ -285,16 +306,16 @@ const label=x=>x===240&&isC()?'240% AI trend':x===1.7&&!isC()?'1.7% in 2025':x+'
 $('tabs').innerHTML=STEPS.map((s,i)=>`<button role="tab" id="tab${i}" data-i="${i}">${s[1]}</button>`).join('');
 $('speed').innerHTML=[.5,1,2,4].map(x=>`<button data-s="${x}">${x}×</button>`).join('');
 const KN=[['E0','Energy used a year now, EJ',600,1e-6,1e15,2],['v','Travel speed, × light',1,.0001,1e9,0],['eff','Chip efficiency gain, % a year',40,0,1e5,9],['T','Computer temperature, kelvin',2.725,1e-30,1e4,8],['bits','Bits erased per operation',16,.001,1e9,0],['h100','AI chips today, million H100s',31.6,1e-6,1e9,10]];
-$('knobs').innerHTML=`<label for="kind">What counts as fuel<select id="kind"><option value="b">Ordinary matter</option><option value="m">Ordinary and dark matter</option><option value="a">Everything, dark energy too</option></select></label>`+KN.map(k=>`<label for="k${k[0]}">${k[1]}<span class="nf" style="display:flex"><input type="number" step="any" inputmode="decimal" style="width:100%" id="k${k[0]}" min="${k[3]}" max="${k[4]}"></span></label>`).join('');
+$('knobs').innerHTML=`<label for="kind">What counts as fuel<select id="kind"><option value="b">Ordinary matter</option><option value="m">Ordinary and dark matter</option><option value="a">Everything, dark energy too</option></select></label>`+KN.map(k=>`<label for="k${k[0]}">${k[1]}<span class="nf" style="display:flex"><input type="number" step="any" inputmode="decimal" style="width:100%" id="k${k[0]}" min="0" max="${k[4]}"></span></label>`).join('');
 /* ---------- drawing: scene ---------- */
-const rad=e=>e<=20?10:10+(Math.min(e,72)-20)/52*182,P=(r,a)=>[200+r*Math.cos(a*Math.PI/180),200+r*Math.sin(a*Math.PI/180)];
+const rad=e=>e<=20?10:10+(Math.min(e,72)-20)/52*176,P=(r,a)=>[200+r*Math.cos(a*Math.PI/180),200+r*Math.sin(a*Math.PI/180)];
 const EARTH=5.9722e24*c*c,SEA=1.4e21*c*c;
 const art={sea:'<path d="M-9 2q4.500-5 9 0t9 0v6h-18z" fill="#7fd0ff"/><path d="M-9-3q4.500-5 9 0t9 0" fill="none" stroke="#fff" stroke-width="2"/>',
  earth:'<circle r="11" fill="#4cb4f5"/><path d="M-7-7q6-3 8 1t-3 5-1 5-6-3 1-8zM4 2q5-2 6 1t-5 6z" fill="#7bd389"/><path d="M3-10.500a11 11 0 0 1 0 21a14 14 0 0 0 0-21" fill="#12163a" opacity=".25"/>',
  sun:'<g stroke="#ffd95a" stroke-width="3" stroke-linecap="round">'+[...Array(8)].map((_,i)=>`<path d="M0-15V-19" transform="rotate(${i*45})"/>`).join('')+'</g><circle r="12" fill="#ffd95a"/><path d="M4-11.300a12 12 0 0 1 0 22.600a15 15 0 0 0 0-22.600" fill="#e89a1c" opacity=".55"/>',
  gal:'<g transform="rotate(-24)"><ellipse rx="25" ry="9" fill="#a9b6ff"/><path d="M-21 0c4-9 20-9 26-3M21 0c-4 9-20 9-26 3" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/><ellipse rx="7" ry="5" fill="#ffe9a8"/></g>',
  uni:'<g fill="#fff"><circle r="3"/><circle cx="-10" cy="-5" r="2"/><circle cx="9" cy="-8" r="2.200"/><circle cx="11" cy="6" r="1.600"/><circle cx="-7" cy="9" r="1.600"/><circle cx="1" cy="-13" r="1.300"/></g>'};
-const RINGS=()=>[['sea','Oceans',lg(SEA),158,-14,24],['earth','Earth',lg(EARTH),28,0,28],['sun','Sun',lg(JS),232,0,30],['gal','Milky Way',lg(MW),-42,2,28],...(S.step===1?[['uni','Observable universe',lg(universe(S.kind)),90,0,-22]]:[])];
+const RINGS=()=>[['sea','Oceans',lg(SEA),158,0,24],['earth','Earth',lg(EARTH),28,0,28],['sun','Sun',lg(JS),232,0,30],['gal','Milky Way',lg(MW),-42,2,28],...(S.step===1?[['uni','Observable universe',lg(universe(S.kind)),90,0,-26]]:[])];
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,STARS=[...Array(70)].map(()=>{const a=rnd()*360,r=60+rnd()*175;return[...P(r,a),.6+rnd()*1.3]}).filter(p=>p[0]>2&&p[0]<398&&p[1]>2&&p[1]<398);
 function buildScene(){const rs=RINGS(),b=S.step>1;
  $('scene').innerHTML=`<g fill="#fff" opacity=".55">${STARS.map(s=>`<circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="${s[2].toFixed(1)}"/>`).join('')}</g>
@@ -304,7 +325,7 @@ function buildScene(){const rs=RINGS(),b=S.step>1;
  <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-dasharray="2 5">${rs.map(r=>`<circle cx="200" cy="200" r="${rad(r[2]).toFixed(1)}"/>`).join('')}</g>
  <g id="face"><g id="eyes"><ellipse cx="-9" cy="-3" rx="6.500" ry="7.500" fill="#fff"/><ellipse cx="9" cy="-3" rx="6.500" ry="7.500" fill="#fff"/><circle id="pl" cx="-7" cy="-3" r="3" fill="#12163a"/><circle id="pr" cx="11" cy="-3" r="3" fill="#12163a"/></g><path id="mouth" fill="none" stroke="#12163a" stroke-width="2.600" stroke-linecap="round"/></g>
  ${rs.map((r,i)=>{const[x,y]=P(rad(r[2]),r[3]);return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g id="ic${i}">${art[r[0]]}</g><text x="${r[4]}" y="${r[5]+5}" text-anchor="middle" font-size="15" font-weight="600" stroke="#14248f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${r[1]}</text></g>`}).join('')}
- ${b?`<text id="blab" x="200" text-anchor="middle" font-size="15" font-weight="700" stroke="#14248f" stroke-width="4" paint-order="stroke">What light can reach</text>`:''}`;
+ ${b?`<text id="blab" x="200" text-anchor="middle" font-size="15" font-weight="700" stroke="#14248f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">What light can reach</text>`:''}`;
  M.rs=rs;}
 const lnD=t=>isC()?lnComp(S,t):lnEnergy(S,t);
 function drawScene(t){const e=t>0?lnD(t)/L10:0,r=rad(e),over=t>=M.end*.9999;
@@ -313,26 +334,31 @@ function drawScene(t){const e=t>0?lnD(t)/L10:0,r=rad(e),over=t>=M.end*.9999;
  const px=over?0:2.6*Math.cos(a),py=over?0:3*Math.sin(a);$('pl').setAttribute('cx',-9+px);$('pr').setAttribute('cx',9+px);$('pl').setAttribute('cy',-3+py);$('pr').setAttribute('cy',-3+py);
  $('mouth').setAttribute('d',over?'M-4 12a4 4.500 0 1 0 8 0a4 4.500 0 1 0-8 0':'M-6 10q6 6 12 0');
  M.rs.forEach((q,i)=>$('ic'+i).setAttribute('opacity',e>=q[2]?.35:1));
- if(S.step>1){const b=rad(lnBub(S,Math.max(t,1e-3))/L10);$('bub').setAttribute('r',b.toFixed(2));$('blab').setAttribute('y',(200-b-9).toFixed(1))}}
+ if(S.step>1){const b=rad(lnBub(S,Math.max(t,1e-3))/L10);$('bub').setAttribute('r',b.toFixed(2));$('blab').setAttribute('y',Math.max(16,Math.min(166,200-b-10)).toFixed(1))}}
 /* ---------- drawing: chart ---------- */
 const PO='⁰¹²³⁴⁵⁶⁷⁸⁹',po=n=>'10'+[...String(n)].map(d=>PO[d]).join('');
-function buildChart(){const W=Math.max(300,$('chart').clientWidth||480),y0=S.step===3?16:20,H=Math.min(500,Math.max(300,W*.86)),l=42,rr=12,tp=28,bt=40,X=t=>l+(W-l-rr)*t/(M.end*1.04),Y=e=>tp+(H-tp-bt)*(1-(Math.max(y0,Math.min(72,e))-y0)/(72-y0));
+function buildChart(){const W=Math.max(300,$('chart').clientWidth||480),y0=S.step===3?10:20,ys=S.step===3?[10,20,30,40,50,60,70]:[20,30,40,50,60,70],H=Math.min(500,Math.max(300,W*.86)),l=44,rr=16,tp=38,bt=40,X=t=>l+(W-l-rr)*t/(M.end*1.04),Y=e=>tp+(H-tp-bt)*(1-(Math.max(y0,Math.min(72,e))-y0)/(72-y0));
  const sv=$('chart');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.style.height=H+'px';
  const path=f=>{let d='';for(let i=0;i<=320;i++){const u=i/320,t=M.end*1.04*(u<.25?u*u*4*.25+1e-7:u),e=f(t)/L10;if(e<y0)continue;d+=(d?'L':'M')+X(t).toFixed(1)+' '+Y(e).toFixed(1)}return d};
  const dp=path(lnD),bp=S.step>1?path(t=>lnBub(S,t)):'',top=S.step===1?lg(universe(S.kind)):0;
  const marks=[['Earth',lg(EARTH)],['Sun',lg(JS)],['Milky Way',lg(MW)]];
- const step=(()=>{const q=M.end/3.2,m=10**Math.floor(lg(q));return[1,2,5,10].map(k=>k*m).filter(v=>v<=q).pop()||m})(),tk=[];for(let v=0;v<=M.end*1.04;v+=step)tk.push(v);
- const xt=v=>v===0?'today':plain(big(v)).replace(' million','M').replace(' billion','B').replace(' trillion','T');
+ const xt=v=>v===0?'today':plain(ybig(v,false)).replace(' million','M').replace(' billion','B').replace(' trillion','T');
+ const m0=10**Math.floor(lg(Math.max(1e-9,M.end/3.4)));let shown=[];
+ for(const mult of[1,2,5,10,20]){const step=mult*m0,tk=[];for(let v=0;v<=M.end*1.04;v+=step)tk.push(v);if(tk.length>6)continue;
+  const labs=tk.map((v,i)=>{const s=xt(v)+(i===tk.length-1&&W>440?' years':''),x=X(v),anc=!i?'start':x>W-52?'end':'middle',w=s.length*8.2,x0=anc==='start'?x:anc==='end'?x-w:x-w/2;return{x,anc,s,x0,x1:x0+w}});
+  shown=labs;if(labs.every((b,i)=>!i||b.x0>=labs[i-1].x1+14))break;}
+ const halo='stroke="#1d33c4" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+ let uy=Y(lnD(M.end*.56)/L10)+22;for(const m of marks){const my=Y(m[1]);if(uy>my-4&&uy<my+16)uy=my+18;}
  sv.innerHTML=`<text x="0" y="14" font-size="14">Total energy, joules</text>
- ${[20,30,40,50,60,70].map(e=>`<path d="M${l} ${Y(e)}H${W-rr}" stroke="#fff" stroke-opacity=".16"/><text x="${l-7}" y="${Y(e)+5}" text-anchor="end" font-size="14">${po(e)}</text>`).join('')}
- ${marks.map(m=>`<path d="M${l} ${Y(m[1])}H${W-rr}" stroke="#fff" stroke-opacity=".6" stroke-dasharray="2 5"/><text x="${m[0]==='Milky Way'?l+8:l+8}" y="${Y(m[1])+(S.step>1&&m[0]!=='Milky Way'?16:-6)}" font-size="14">${m[0]}${W>420?', all of it':''}</text>`).join('')}
- ${top?`<path d="M${l} ${Y(top)}H${W-rr}" stroke="#fff" stroke-width="3"/><text x="${l+8}" y="${Y(top)-7}" font-size="14" font-weight="700">All energy in the observable universe</text>`:''}
- ${tk.map((v,i)=>`<text x="${X(v)}" y="${H-14}" font-size="14" text-anchor="${!i?'start':X(v)>W-46?'end':'middle'}">${xt(v)}${i===tk.length-1&&W>420?' years':''}</text>`).join('')}
+ ${ys.map(e=>`<path d="M${l} ${Y(e)}H${W-rr}" stroke="#fff" stroke-opacity=".16"/><text x="${l-7}" y="${Y(e)+5}" text-anchor="end" font-size="14">${po(e)}</text>`).join('')}
+ ${marks.map(m=>`<path d="M${l} ${Y(m[1])}H${W-rr}" stroke="#fff" stroke-opacity=".6" stroke-dasharray="2 5"/><text x="${l+10}" y="${Y(m[1])+(S.step>1&&m[0]!=='Milky Way'?16:-6)}" font-size="14" ${halo}>${m[0]}${W>420?', all of it':''}</text>`).join('')}
+ ${top?`<path d="M${l} ${Y(top)}H${W-rr}" stroke="#fff" stroke-width="3"/><text x="${l+10}" y="${Y(top)-8}" font-size="14" font-weight="700" ${halo}>All energy in the observable universe</text>`:''}
+ ${shown.map(b=>`<text x="${b.x}" y="${H-14}" font-size="14" text-anchor="${b.anc}">${b.s}</text>`).join('')}
  <clipPath id="cp"><rect id="cpr" x="0" y="0" width="0" height="${H}"/></clipPath>
  <g fill="none" stroke-linejoin="round"><path d="${dp}" stroke="#ff7a5c" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 4"/>${bp?`<path d="${bp}" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 4"/>`:''}
  <g clip-path="url(#cp)"><path d="${dp}" stroke="#ff7a5c" stroke-width="4"/>${bp?`<path d="${bp}" stroke="#fff" stroke-width="3.500"/>`:''}</g></g>
- ${bp?`<text x="${W*.62}" y="${Y(lnBub(S,M.end*.62)/L10)-9}" text-anchor="middle" font-size="14" font-weight="700" stroke="#1d33c4" stroke-width="4" paint-order="stroke">What light can reach</text>`:''}
- <text x="${X(M.end*.56)+10}" y="${Y(lnD(M.end*.56)/L10)+22}" font-size="14" font-weight="700">Used so far</text>
+ ${bp?`<text x="${X(M.end*.6)}" y="${Y(lnBub(S,M.end*.6)/L10)-10}" text-anchor="middle" font-size="14" font-weight="700" ${halo}>What light can reach</text>`:''}
+ <text x="${X(M.end*.56)+10}" y="${uy}" font-size="14" font-weight="700" ${halo}>Used so far</text>
  <circle cx="${X(M.end)}" cy="${Y(lnD(M.end)/L10)}" r="8" fill="none" stroke="#fff" stroke-width="2"/>
  <path id="cur" stroke="#fff" stroke-width="1.500"/><circle id="cd" r="6" fill="#ff7a5c" stroke="#1d33c4" stroke-width="2"/>${bp?'<circle id="cb" r="5" fill="#fff" stroke="#1d33c4" stroke-width="2"/>':''}`;
  M.X=X;M.Y=Y;M.H=H;M.bt=bt;M.tp=tp;M.l=l;M.pw=W-l-rr;M.W=W}
@@ -340,8 +366,8 @@ function drawCur(t){const x=M.X(t);$('cpr').setAttribute('width',x);$('cur').set
  if(S.step>1){$('cb').setAttribute('cx',x);$('cb').setAttribute('cy',M.Y(lnBub(S,Math.max(t,1e-3))/L10))}}
 /* ---------- readings ---------- */
 const now=()=>S.p*M.end;
-function reads(t){const g=Math.log1p(R()/100),cal=TODAYYEAR+t,out=[];
- out.push(['Year',cal<1e5?String(Math.floor(cal)):big(cal),t<.5?'today':yrs(t)+' from now']);
+function reads(t){const g=Math.log1p(R()/100),tInt=Math.round(t),cal=TODAYYEAR+tInt,out=[];
+ out.push(['Year',cal<1e5?String(cal):big(cal),tInt<1?'today':yrs(tInt)+' from now']);
  if(isC()){const q=comp(S),lo=ln(q.ops)+q.g*t,e=jop(S,t),pw=ln(q.e0)+ (t<=q.tf?(q.g-q.h)*t:(q.g-q.h)*q.tf+q.g*(t-q.tf));
   out.push(['Operations a year',E10(lo),`${E10(q.g*t,'times')} today’s ceiling`]);
   out.push(['Energy per operation',sci(e)+' J',e<=q.fl*1.0001?'at the Landauer floor':`${big(e/q.fl)} times the floor`]);
@@ -351,7 +377,8 @@ function reads(t){const g=Math.log1p(R()/100),cal=TODAYYEAR+t,out=[];
  const J=t>0?Math.exp(lnD(t)):0;out.push(['Used since today',J?sci(J)+' J':'0 J',J?asMass(J):'the count starts now']);
  if(S.step>1){const rr=Math.min(OBS,S.v*chi(t));out.push(['Light bubble radius',big(rr)+' ly',`holds ${big(mass(rr,S.kind))} Suns of mass`]);
   out.push(['Bubble volume grows',t<.5?'fast':pct(100*volg(t))+' a year',t>0&&volg(t)<g?'slower than demand':'faster than demand'])}
- $('reads').innerHTML=out.map(o=>`<div><dt>${o[0]}</dt><dd>${o[1]}<small>${o[2]}</small></dd></div>`).join('')}
+ $('reads').dataset.n=out.length;
+ $('reads').innerHTML=out.map(o=>`<div><dt>${o[0]}</dt><dd><span class="v">${o[1]}</span><small>${o[2]}</small></dd></div>`).join('')}
 function E10(l,w){const x=Math.exp(l);return w?`${big(x)} times`:sci(x)}
 /* ---------- words and maths ---------- */
 const eq=(a,...b)=>`<div class="eq"><p>${a}</p>${b.map(x=>`<div>${x}</div>`).join('')}</div>`;
@@ -359,7 +386,7 @@ function words(){const r=R()/100,g=Math.log1p(r),T=M.end,dt=g>0?Math.LN2/g:Infin
  const sun=when(S,JS);
  if(s===0){h=r?`Grow ${pct(S.r)} a year and we use up the Sun, all of it, in ${yrs(sun)}`:'With no growth at all, the Sun’s mass would last '+yrs(sun);
   a=`<h2>Growth on growth</h2><p>The world used about 600 exajoules of energy in 2025, up 1.7% on the year before.${S2(1)} Hold any steady rate and the total doubles on a fixed schedule. At ${pct(S.r)}, that is every <b>${yrs(dt)}</b>.</p><p>The coral disc is everything used since today. Each step outward on the scene multiplies the energy by the same amount, so steady growth moves at a steady pace. The rings show whole objects converted to energy: the oceans, the Earth, the Sun, the Milky Way.</p><h3>Each doubling outweighs everything before it</h3><p>Every doubling period uses more than all the periods before it combined. In the square, the newest doubling always takes the larger half.</p><div class="nf"><label for="dbl">Doublings shown</label><input type="number" id="dbl" min="1" max="14" step="1" value="${S.dbl}"></div>`;
-  b=`<svg id="sq" viewBox="0 0 400 250" width="100%" style="border-radius:12px;display:block;margin-bottom:14px" role="img" aria-label="Square divided so the latest doubling fills just over half"></svg>`+eq('Total used after t years','<i>E</i>(t) = <i>E</i><sub>0</sub> × ((1 + r)<sup>t</sup> − 1) ÷ ln(1 + r)')+eq('Doubling time',`ln 2 ÷ ln(1 + ${+(r).toPrecision(4)}) = <b>${yrs(dt)}</b>`)}
+  b=`<svg id="sq" viewBox="0 0 400 250" width="100%" style="border-radius:12px;display:block;margin-bottom:14px" role="img" aria-label="Square divided so the latest doubling fills just over half"></svg>`+eq('Total used after t years','<i>E</i>(t) = <i>E</i><sub>0</sub> × ((1 + r)<sup>t</sup> − 1) ÷ ln(1 + r)')+eq('Doubling time',`ln 2 ÷ ln(1 + ${r>0&&r<1e-4?sci(r):+(r).toPrecision(4)}) = <b>${yrs(dt)}</b>`)}
  if(s===1){const U=universe(S.kind),ex=when(S,U*1000);h=`Give ${pct(S.r)} growth the entire observable universe, instantly, and it lasts ${Et}`;
   a=`<h2>Take everything at once</h2><p>Now drop every practical limit. No travel, no engineering, no losses. Every scrap of ${S.kind==='b'?'ordinary matter':S.kind==='m'?'matter, dark matter included,':'mass and energy, dark energy included,'} in the observable universe is available on day one, and turns into energy perfectly.</p><p>That budget is about <b>${sci(U)} joules</b>.${S2(3)}${S2(2)} ${S.kind==='a'?'That is the full energy content of the part of the universe we can see.':'You can add dark energy in the rules below, which raises the budget to '+sci(universe('a'))+' joules.'}</p><p>At ${pct(S.r)} a year it lasts <b>${Et}</b>. With a thousand such universes it would last ${yrs(ex)}, ${r?`only ${yrs(ex-T)} longer`:'a thousand times longer'}.</p>`;
   b=eq('The budget','<i>E</i> = <i>m</i>c²',`${sci(U/c/c)} kg × c² = <b>${sci(U)} J</b>`)+eq('Time to use it all','<i>t</i> = ln(1 + <i>E</i> × ln(1 + r) ÷ <i>E</i><sub>0</sub>) ÷ ln(1 + r)',`= <b>${Et}</b>`)+`<p>The budget sits inside a logarithm and the growth rate does not. That is why multiplying the budget barely moves the answer, and changing the rate moves it a lot.</p>`}
@@ -367,29 +394,29 @@ function words(){const r=R()/100,g=Math.log1p(r),T=M.end,dt=g>0?Math.LN2/g:Infin
   h=r?`At ${pct(S.r)} growth, demand overtakes everything light can reach in ${Et}`:`With no growth, what light can reach lasts ${Et}`;
   a=`<h2>Now obey the speed of light</h2><p>Nothing travels faster than light, so after t years we can have touched only what lies within about t light years. That is the white bubble. Everything inside counts as fuel the moment light arrives.</p><p>The bubble’s volume grows with time cubed. That is quick at first and slows down forever. ${r?`After <b>${yrs(sl)}</b> its volume is already growing slower than ${pct(S.r)} a year.`:''}</p><p>The two meet after <b>${Et}</b>, when the bubble is ${big(rr)} light years in radius. ${far}.${S2(4)} The bubble also has a final size, because expanding space carries the rest away: about 16.7 billion light years.${S2(3)}${S2(5)}</p>`;
   const RR=[[10,'10 light years'],[1e3,'1,000'],[26e3,'26,000, galactic centre'],[1e6,'1 million'],[2.6e6,'2.6 million, Andromeda'],[1e9,'1 billion'],[REACH,'16.7 billion, the most ever']],mx=lg(mass(REACH,S.kind));
-  b=eq('Reach after t years, nearby',`radius = c × t`,`volume growth = 3 ÷ t a year`)+eq('The end: first year when',`<i>E</i>(t) ≥ mass inside the bubble × c²`,`t = <b>${Et}</b>`);a+=`<h3>Mass inside the bubble, in Suns</h3><div class="bars num">${RR.map(q=>{const m=mass(q[0],S.kind);return`<div class="b"><span>${q[1]}</span><span class="trk"><span style="width:${(lg(m)/mx*100).toFixed(1)}%"></span><em>${big(m)}</em></span></div>`}).join('')}</div><p style="font-size:14px;margin-top:8px;color:var(--soft)">Bar length is the number of zeros, not the amount. Derived from sources 3, 4, 6 and 7.</p>`}
+  b=eq('Reach after t years, nearby',`radius = c × t`,`volume growth = 3 ÷ t a year`)+eq('The end: first year when',`<i>E</i>(t) ≥ mass inside the bubble × c²`,`t = <b>${Et}</b>`);a+=`<h3>Mass inside the bubble, in Suns</h3><div class="bars num">${RR.map(q=>{const m=mass(q[0],S.kind);return`<div class="b"><span>${q[1]}</span><span class="trk"><span class="bar"><i style="width:${(lg(m)/mx*100).toFixed(1)}%"></i></span><em>${big(m)}</em></span></div>`}).join('')}</div><p style="font-size:14px;margin-top:8px;color:var(--soft)">Bar length is the number of zeros, not the amount. Derived from sources 3, 4, 6 and 7.</p>`}
  if(s===3){const q=comp(S),rr=Math.min(OBS,S.v*chi(T)),past=q.ops/ln(3.4),hit=q.tf<T;
   h=`Grow compute ${pct(S.cr)} a year and it overtakes everything light can reach in ${Et}`;
   a=`<h2>Joules into operations</h2><p>The world’s AI chips add up to about ${big(S.h100*1e6)} Nvidia H100s.${S2(10)} Running flat out, that is at most ${sci(q.ops)} operations a year at 16-bit precision.${S2(11)} The stock has been growing about 3.4 times a year,${S2(12)} which is where the 240% setting comes from. A newer fit, to chips added each quarter, gives 2.5 times, or 150%.${S2(17)} At 3.4 times a year, all AI chips so far could have done at most about ${sci(past,0)} operations, a derived ceiling.</p><p>Better chips stretch each joule, by about 40% a year on recent form.${S2(9)} There is a floor: erasing one bit costs at least kT ln 2, the Landauer limit.${S2(8)} An operation that takes in two 16-bit numbers and returns one must erase at least 16 bits.</p><p>Today’s chips sit <b>${big(q.gap)} times</b> above that floor. ${isFinite(q.tf)?`At ${pct(S.eff)} a year they reach it in <b>${yrs(q.tf)}</b>. ${hit?'After that, more compute simply means more energy, and the curve steepens.':'The light bubble is overtaken before that happens.'}`:'With no efficiency gains they never reach it.'} The bubble at the end is ${big(rr)} light years in radius.</p>`;
   a+=`<h3>Energy per operation, joules</h3><svg id="eff" width="100%" height="190" role="img" aria-label="Energy per operation falling to the Landauer floor"></svg>`;
-  b=eq('The floor, per operation',`${big(S.bits)} × k × T × ln 2`,`${big(S.bits)} × 1.38 × ${sup(-23)} × ${S.T<.01?sci(S.T):S.T} K × 0.693 = <b>${sci(q.fl)} J</b>`)+eq('Operations the whole observable universe could pay for',`${sci(universe(S.kind))} J ÷ floor = <b>${sci(universe(S.kind)/q.fl)}</b>`)+`<p>The default temperature is that of the cosmic microwave background, 2.725 K.${S2(13)} Running colder than your surroundings needs a refrigerator, which costs back what it saves. The case that expansion limits all future computing was made by Krauss and Starkman in 2004.${S2(14)}</p>`}
+  b=eq('The floor, per operation',`${big(S.bits)} × k × T × ln 2`,`${big(S.bits)} × 1.38 × ${sup(-23)} × ${S.T<.01?sci(S.T):+S.T.toPrecision(4)} K × 0.693 = <b>${sci(q.fl)} J</b>`)+eq('Operations the whole observable universe could pay for',`${sci(universe(S.kind))} J ÷ floor = <b>${sci(universe(S.kind)/q.fl)}</b>`)+`<p>The default temperature is that of the cosmic microwave background, 2.725 K.${S2(13)} Running colder than your surroundings needs a refrigerator, which costs back what it saves. The case that expansion limits all future computing was made by Krauss and Starkman in 2004.${S2(14)}</p>`}
  $('head').innerHTML=h;$('say').innerHTML=a;$('work').innerHTML=b;if($('sq')){sq();$('dbl').oninput=e=>{S.dbl=Math.max(1,Math.min(14,Math.round(+e.target.value)||1));sq();keep()}}if($('eff'))effc();}
 function sq(){const n=S.dbl;let x=0,y=0,w=400,h=250,o='';for(let k=n;k>=1;k--){const v=2**(k-1),last=k===1,all=2**k-1,f=last?1:v/all;let W=w,H=h;if(w>=h)W=w*f;else H=h*f;const m=Math.min(W,H);
-  o+=`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${k===n?'#ff7a5c':'#1d33c4'}" fill-opacity="${k===n?1:(.55+.45*((n-k)%2)).toFixed(2)}" stroke="var(--bg)" stroke-width="2"/>`;
-  if(m>44)o+=`<text x="${x+W/2}" y="${y+H/2+6}" text-anchor="middle" font-size="${k===n?19:16}" font-weight="700" font-family="'Growth Sans',sans-serif" fill="${k===n?'#12163a':'#fff'}">${k===n&&n>1?`Latest: ${v}`:k===n-1&&m>100?`Before it: ${v}`:v}</text>`;
+  o+=`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${k===n?'#ff7a5c':(n-k)%2?'#1d33c4':'#14248f'}" stroke="var(--bg)" stroke-width="2"/>`;
+  if(m>44)o+=`<text x="${x+W/2}" y="${y+H/2}" dominant-baseline="central" text-anchor="middle" font-size="${k===n?19:16}" font-weight="700" font-family="'Growth Sans',sans-serif" fill="${k===n?'#12163a':'#fff'}">${k===n&&n>1?`Latest: ${v}`:k===n-1&&m>100?`Before it: ${v}`:v}</text>`;
   if(w>=h){x+=W;w-=W}else{y+=H;h-=H}}$('sq').innerHTML=o}
-function effc(){const sv=$('eff'),W=sv.clientWidth||400,H=190,q=comp(S),T=M.end*1.04,l=44,hi=Math.ceil(lg(JOP)),lo=Math.min(hi-2,Math.floor(lg(q.fl))-1),X=t=>l+(W-l-10)*t/T,Y=e=>12+(H-44)*(hi-e)/(hi-lo);sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const tk=[hi,Math.round((hi+lo)/2),lo],tf=Math.min(q.tf,T),yf=Y(lg(q.fl)),m=n=>'10⁻'+[...String(Math.abs(n))].map(d=>PO[d]).join('');
- sv.innerHTML=`<g font-family="'Growth Sans',sans-serif" font-size="14" fill="var(--ink)">${tk.map(e=>`<path d="M${l} ${Y(e)}H${W-10}" stroke="var(--line)"/><text x="${l-6}" y="${Y(e)+5}" text-anchor="end">${m(e)}</text>`).join('')}<path d="M${l} ${yf}H${W-10}" stroke="var(--link)" stroke-width="2" stroke-dasharray="4 4"/><text x="${l+8}" y="${yf-7}">Landauer floor</text><path d="M${X(0)} ${Y(lg(JOP))}L${X(tf)} ${Y(lg(jop(S,tf)))}L${X(T)} ${Y(lg(jop(S,T)))}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/><text x="${l}" y="${H-8}">today</text><text x="${W-10}" y="${H-8}" text-anchor="end">${plain(yrs(T))}</text><text x="${X(T*.3)+12}" y="${Y(lg(jop(S,T*.3)))-6}" font-weight="700">AI chips</text></g>`}
+function effc(){const sv=$('eff'),W=sv.clientWidth||400,H=196,q=comp(S),T=M.end*1.04,l=54,hi=Math.ceil(lg(JOP)),lo=Math.min(hi-2,Math.floor(lg(q.fl))-1),X=t=>l+(W-l-10)*t/T,Y=e=>18+(H-50)*(hi-e)/(hi-lo);sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.setAttribute('height',H);
+ const tk=[hi,Math.round((hi+lo)/2),lo],tf=Math.min(q.tf,T),yf=Y(lg(q.fl)),m=n=>'10⁻'+[...String(Math.abs(n))].map(d=>PO[d]).join(''),eh='stroke="var(--bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+ sv.innerHTML=`<g font-family="'Growth Sans',sans-serif" font-size="14" fill="var(--ink)">${tk.map(e=>`<path d="M${l} ${Y(e)}H${W-10}" stroke="var(--line)"/><text x="${l-8}" y="${Y(e)+5}" text-anchor="end">${m(e)}</text>`).join('')}<path d="M${l} ${yf}H${W-10}" stroke="var(--link)" stroke-width="2" stroke-dasharray="4 4"/><text x="${l+8}" y="${yf-7}" ${eh}>Landauer floor</text><path d="M${X(0)} ${Y(lg(JOP))}L${X(tf)} ${Y(lg(jop(S,tf)))}L${X(T)} ${Y(lg(jop(S,T)))}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/><text x="${l}" y="${H-8}">today</text><text x="${W-10}" y="${H-8}" text-anchor="end">${plain(yrs(T))}</text><text x="${X(T*.3)+12}" y="${Y(lg(jop(S,T*.3)))-8}" font-weight="700" ${eh}>AI chips</text></g>`}
 /* ---------- tables ---------- */
 function tables(){const st=isC()?3:2,b=endAt(S,st),base={...S};
  const lbl=isC()?`compute growing ${pct(S.cr)} a year`:`energy use growing ${pct(S.r)} a year`,rk=isC()?'cr':'r';
  $('cheatp').innerHTML=`Measured for ${lbl}, up to the moment it meets the light bubble.`;
  const ch=[['Your rules, as set above','',{}],['Count ordinary matter only','no dark matter',{kind:'b'}],['Add dark energy','far too thinly spread to matter nearby',{kind:'a'}],isC()?['A tenth of today’s chips','start much smaller',{h100:S.h100/10}]:['Use a tenth of the energy today','start much smaller',{E0:S.E0/10}],['Travel at 10 times light speed','not allowed by physics',{v:S.v*10}],['Travel at 1,000 times light speed','not allowed by physics',{v:S.v*1000}],['Halve the growth rate',`${pct(S[rk]/2)} instead of ${pct(S[rk])}`,{[rk]:S[rk]/2}]].map(q=>[q[0],q[1],endAt({...base,...q[2]},st)]),mx=Math.max(...ch.map(q=>isFinite(q[2])?q[2]:0));
- $('cheat').innerHTML=ch.map((q,i)=>{const d=q[2]-b;return`<div class="r"><div><b>${q[0]}</b>${q[1]?`<small>${q[1]}</small>`:''}</div><div class="trk ${i===6?'h':''}"><span style="width:${(q[2]/mx*100).toFixed(1)}%"></span><em>${yrs(q[2])}${i?`, ${Math.abs(d)<.5?'no change':(d>0?'+':'−')+big(Math.abs(d))}`:''}</em></div></div>`}).join('');
+ $('cheat').innerHTML=ch.map((q,i)=>{const d=isFinite(q[2])&&isFinite(b)&&q[2]<1e4&&b<1e4?Math.round(q[2])-Math.round(b):q[2]-b,w=isFinite(q[2])&&mx>0?(q[2]/mx*100).toFixed(1):0;return`<div class="r"><div><b>${q[0]}</b>${q[1]?`<small>${q[1]}</small>`:''}</div><div class="trk ${i===6?'h':''}"><span class="bar"><i style="width:${w}%"></i></span><em>${yrs(q[2])}${i?`, ${Math.abs(d)<.5?'no change':(d>0?'+':'−')+ybig(Math.abs(d))}`:''}</em></div></div>`}).join('');
  const lb=endAt(S,2),g=Math.log1p(S.r/100),abs=.706*1361*Math.PI*6.371e6**2,rows=[['All the sunlight that hits Earth, as yearly use',whenRate(S,1361*Math.PI*6.371e6**2),2],['Earth’s average surface reaches 100 °C, if all of it is used here',whenRate(S,abs*((373.15/288)**4-1)),2],['The Sun’s entire output, as yearly use',whenRate(S,3.828e26),2],['The Moon, converted whole',when(S,7.3e22*c*c),2],['The Earth, converted whole',when(S,EARTH),2],['The Sun, converted whole',when(S,JS),2],['The light bubble starts growing slower than demand',g>0?slow(g):Infinity,'d'],['Demand overtakes the light bubble',lb,'d'],['The Milky Way, converted whole',when(S,MW),4],['Everything light could ever reach',when(S,mass(REACH,S.kind)*JS),3],['The whole observable universe',when(S,universe(S.kind)),3]].sort((x,y)=>x[1]-y[1]);
  $('fallp').innerHTML=`Energy use growing <b>${pct(S.r)}</b> a year. Grey rows come after the light bubble has been overtaken, so they would need faster-than-light travel. The approach follows physicist Tom Murphy’s 2011 essay.${S2(15)}`;
- $('fall').innerHTML=rows.map(q=>`<tr class="${q[1]>lb*1.0001?'out':q[1]===lb?'cur':''}"><td>${q[1]===lb?`<b>${q[0]}</b>`:q[0]} ${q[2]==='d'?'<span class="src">derived</span>':S2(q[2]===2&&/sunlight|output/i.test(q[0])?16:q[2])}</td><td><b>${isFinite(q[1])?big(q[1]):'never'}</b></td></tr>`).join('');
+ $('fall').innerHTML=rows.map(q=>`<tr class="${q[1]>lb*1.0001?'out':q[1]===lb?'cur':''}"><td>${q[1]===lb?`<b>${q[0]}</b>`:q[0]} ${q[2]==='d'?'<span class="src">derived</span>':S2(q[2]===2&&/sunlight|output/i.test(q[0])?16:q[2])}</td><td><b>${isFinite(q[1])?ybig(q[1]):'never'}</b></td></tr>`).join('');
  const list=[.001,.01,.1,.5,1,1.7,2,2.3,5,10];
  $('rates').innerHTML=list.map(x=>{const e=endAt({...S,r:x},2),d=Math.LN2/Math.log1p(x/100);return`<tr class="${x===S.r?'cur':''}"><td><button data-r="${x}">${x}%</button></td><td>${yrs(d)}</td><td><b>${yrs(e)}</b></td></tr>`}).join('')}
 /* ---------- sources ---------- */
@@ -420,7 +447,7 @@ function sync(){const[a,b]=span(),v=R();$('rate').value=v>0?Math.max(0,Math.min(
  $('next').textContent=S.step<3?'Next: '+STEPS[S.step+1][1].toLowerCase():'Last step';
  for(const b of $('speed').children)b.setAttribute('aria-pressed',+b.dataset.s===S.speed);
  $('kind').value=S.kind;for(const k of KN)if(document.activeElement!==$('k'+k[0]))$('k'+k[0]).value=S[k[0]]}
-function frame(){const t=now();drawScene(t);drawCur(t);reads(t);$('time').value=S.p*1000;if(document.activeElement!==$('ynum'))$('ynum').value=t<1e6?+(TODAYYEAR+t).toFixed(t<200?1:0):(TODAYYEAR+t).toPrecision(4);$('go').textContent=playing?'Pause':S.p>=1?'Replay':'Play'}
+function frame(){const t=now(),cal=Math.round(TODAYYEAR+t);drawScene(t);drawCur(t);reads(t);$('time').value=S.p*1000;if(document.activeElement!==$('ynum'))$('ynum').value=cal<1e9?cal:+(cal).toPrecision(3);$('go').textContent=playing?'Pause':S.p>=1?'Replay':'Play'}
 let tq=0;function calc(){M={end:endAt(S,S.step)};if(!isFinite(M.end))M.end=1e50;sync();words();buildScene();buildChart();frame();clearTimeout(tq);tq=setTimeout(tables,60);keep()}
 let last=0;const HOLD=1.03;function tick(n){if(!playing)return;const d=Math.min(.1,(n-last)/1000);last=n;S.p+=d*S.speed/9;if(S.p>=HOLD){S.p=HOLD;playing=false}frame();if(playing)requestAnimationFrame(tick);else keep()}
 const play=()=>{if(S.p>=1)S.p=0;if(playing)return;playing=true;last=performance.now();requestAnimationFrame(tick)},stop=()=>{playing=false};
